@@ -132,3 +132,62 @@
 - [ ] Add odds data to validate market bias hypotheses
 - [ ] Add match results to `matches` table
 - [ ] Consider automated memory staleness detection
+
+---
+
+## 2026-05-12 — Phase 3: Decision Integration & Market Validation (Session 3)
+
+**Objective:** Validate memory insights against real match results + odds data
+
+**Duration:** ~25 minutes
+
+### Steps Completed
+
+| # | Step | Status | Notes |
+|---|------|--------|-------|
+| 1 | Human review template | ✅ | `records/human_review_memory_validation_everton_v0.md` — 10 insights with decision_impact labels |
+| 2 | import_match_results.py | ✅ | CSV → matches table, validation, idempotent import |
+| 3 | Match data imported | ✅ | 63 matches (Everton 29 + Liverpool 34), `data/manual/matches_epl_2024_25.csv` |
+| 4 | import_odds_snapshots.py | ✅ | CSV → odds_snapshots table, supports 1x2/asian_handicap/over_under |
+| 5 | Odds data imported | ✅ | 44 snapshots (1x2 + AH + O/U), `data/manual/odds_epl_2024_25.csv` |
+| 6 | market_bias_check.py | ✅ | Validates memory bias hypotheses against matches + odds |
+| 7 | Everton bias report | ✅ | `records/market_bias/EPL/everton_market_bias_v0.md` |
+| 8 | Liverpool bias report | ✅ | `records/market_bias/EPL/liverpool_market_bias_v0.md` |
+| 9 | Wolves directory prep | ✅ | `data/raw/wolves/` structure ready, no synthesis yet |
+
+### DB State (Updated)
+
+| Table | Rows | Notes |
+|-------|------|-------|
+| `teams` | 2 | Everton, Liverpool |
+| `source_documents` | 6 | 3 per team |
+| `matches` | 63 | Everton 29 + Liverpool 34 (2024-25 season) |
+| `odds_snapshots` | 44 | 1x2, asian_handicap, over_under — closing odds only |
+
+### Key Findings (Everton Market Bias)
+
+| Bias Hypothesis | Verdict | Evidence |
+|-----------------|---------|----------|
+| away_form_discount | SUPPORTED | Home PPG 1.24 > Away PPG 1.08 |
+| public_underestimation | SUPPORTED | Underdog actual 27.3% > implied 19.4% (11 matches) |
+| favorite_overvaluation | WEAKENED | Favorite actual 64.3% > implied 48.8% (7 matches) |
+| over_under_tendency | NEUTRAL | 50/50 split, avg 2.2 goals |
+
+### New Scripts
+
+- `scripts/import_match_results.py` — CSV → matches table
+- `scripts/import_odds_snapshots.py` — CSV → odds_snapshots table
+- `scripts/market_bias_check.py` — validate bias hypotheses
+
+### New Data Files
+
+- `data/manual/matches_epl_2024_25.csv` — 63 matches
+- `data/manual/odds_epl_2024_25.csv` — 44 odds snapshots
+
+### Next Steps
+
+- [ ] lmw 完成 human review template
+- [ ] 补充更多 odds data (更多比赛的 closing odds)
+- [ ] Wolves source documents + synthesis
+- [ ] 考虑 xG data 接入
+- [ ] 考虑 odds line movement data

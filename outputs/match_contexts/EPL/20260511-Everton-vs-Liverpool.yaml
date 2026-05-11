@@ -1,88 +1,144 @@
 match:
   home_team: Everton
   away_team: Liverpool
-  generated_at: 2026-05-11T10:00:00Z
+  generated_at: "2026-05-11T09:00:00Z"
   memory_versions:
     home: 2026-05-v1
-    away: 2026-05-v1 (placeholder)
+    away: 2026-05-v1
 
 key_long_term_factors:
-  - factor: Everton's structural attacking limitation (low ceiling, high set-piece dependency)
-    source: home
+  - factor: "Everton's set-piece goal dependency (30-40% of goals from dead balls) directly intersects with Liverpool's persistent high defensive line vulnerability — a structural tactical clash worth monitoring"
+    source: both
     confidence: high
-    evidence: Consistent 30-40% set-piece goal share over multiple seasons; xG underperformance in open play.
-  - factor: Everton's strong defensive organization and goalkeeping (Pickford)
+    evidence: "Everton_profile: 30-40% set-piece goal share; Liverpool_profile: high-line vulnerability flagged across both Klopp and Slot eras"
+
+  - factor: "Liverpool's aging core (Van Dijk 33+, Salah 32+) creates durability risk in a high-intensity fixture with compressed schedule implications"
+    source: away
+    confidence: medium
+    evidence: "Liverpool_profile: aging_core_risk rated medium; key_personnel notes age_risk for Van Dijk (high) and Salah (medium)"
+
+  - factor: "Everton's defensive organization (deep block, compact shape, low pressing intensity) historically limits Liverpool's preferred wide-overload attacking patterns but concedes territory and set-piece danger areas"
+    source: both
+    confidence: medium-high
+    evidence: "Everton_profile: defensive_organization medium, PPDA >12, concede territory intentionally; Liverpool_profile: wide_overloads persist as key tactical trait"
+
+  - factor: "Derby motivation is structurally elevated for both sides — Everton rated 'very_high', Liverpool rated 'high' — reducing the predictive value of general form trends"
+    source: both
+    confidence: high
+    evidence: "Everton_motivation: derby_intensity very_high; Liverpool_motivation: derby_intensity high"
+
+  - factor: "Everton's survival pressure pattern — improved results when relegation threat is existential — is a well-documented structural motivator across multiple seasons"
     source: home
     confidence: medium-high
-    evidence: xGA lower than goals conceded over 2+ seasons; pragmatic low-block system.
-  - factor: Everton's intense derby motivation pattern
+    evidence: "Everton_motivation: pattern observed in 2023-24 and 2024-25; but only ~4 months of Moyes data, so transferability from Dyche era uncertain"
+
+  - factor: "Liverpool's institutional professionalism and low emotional volatility (rated 'low') makes them resistant to derbies' chaotic energy — they are less likely to 'lose their heads' than Everton"
+    source: away
+    confidence: medium-high
+    evidence: "Liverpool_profile: emotional_volatility low; motivation: institutional_professionalism very_high"
+
+  - factor: "Everton attacking ceiling is structurally low — lack of consistent open-play goal threat is a form-independent limitation, not a temporary dip"
     source: home
     confidence: high
-    evidence: Documented overperformance in Merseyside derbies regardless of league position.
-  - factor: Everton's high emotional volatility tied to survival pressure
-    source: home
+    evidence: "Everton_profile: attacking_ceiling low, consistently underperforming xG in attack"
+
+  - factor: "Liverpool under Slot shifted toward more controlled, less chaotic football — fewer high-scoring chaotic games compared to Klopp era — with implications for total goal expectations"
+    source: away
     confidence: medium
-    evidence: Improved results in final weeks under existential threat in 2023-24 and 2024-25.
-  - factor: Liverpool's profile suggests high attacking ceiling and low emotional volatility
-    source: away
-    confidence: low
-    evidence: Only from placeholder YAML profile; no source documents available.
-  - factor: Liverpool's very high derby motivation
-    source: away
-    confidence: low
-    evidence: Only from placeholder YAML profile; no source documents available.
+    evidence: "Liverpool_profile: 'more clean sheets, fewer goals conceded under Slot'; but only one season of Slot data"
 
 motivation_asymmetry:
-  description: Everton are likely in a severe relegation battle (very_high motivation) playing a home derby, while Liverpool's motivation is higher for European competition and may be less affected by league position. This creates a classic "desperate team vs. settled team" dynamic.
+  description: "Both teams enter with very high motivation but for fundamentally different reasons. Everton face existential relegation stakes — May fixtures with survival on the line historically produce their best performances. Liverpool are defending a title and carry institutional drive plus Champions League revenue imperatives. The asymmetry lies in desperation (Everton) versus professional duty (Liverpool). Everton's motivation may carry more emotional intensity; Liverpool's may be more consistent but less volatile."
   home_advantage_factors:
-    - Bramley-Moore Dock new stadium atmosphere (unknown effect, but home crowd)
-    - Derbies historically produce Everton overperformance
-    - Existential relegation pressure (if still applicable on matchday)
+    - "Survival pressure creates maximum desperation — documented pattern of elevated performance"
+    - "Derby motivation very_high — Goodison/Bramley-Moore atmosphere historically boosts Everton in derbies"
+    - "New stadium (Bramley-Moore Dock) may create additional emotional charge if this is a landmark fixture there"
+    - "Deep defensive block is a style that historically frustrates possession-dominant teams like Liverpool"
   away_advantage_factors:
-    - High systemic quality and pressure resilience (from profile, low confidence)
-    - Lower emotional volatility could be an advantage in a tense derby
+    - "Institutional professionalism resists emotional swings — less likely to be rattled by derby atmosphere"
+    - "Superior squad depth and quality across all positions"
+    - "Elite counter-pressing directly punishes Everton's limited build-up ability"
+    - "High attacking ceiling vs Everton's low attacking ceiling — creates asymmetric scoring threat"
   neutral_factors:
-    - Both teams have very high derby-specific motivation
-    - Liverpool's European commitments could be a distraction OR a momentum source
+    - "Both sides have derby-specific motivation — neither can claim a motivation monopoly"
+    - "Referee management in derbies adds variance for both sides"
 
 market_bias_watch:
-  - bias: Public may undervalue Everton's home resilience and derby surge in survival contexts
+  - bias: "Liverpool champions premium may inflate away odds beyond fair value, especially in a derby where emotional intensity compresses quality gaps"
+    direction: away_undervalued
+    confidence: medium
+    evidence: "Liverpool_market_bias: champions_premium_2025_26 flagged; derby_overvaluation_risk also flagged for Liverpool"
+
+  - bias: "Everton public underestimation in survival games — market may undervalue Everton's documented pattern of elevated performance under existential pressure"
     direction: home_undervalued
     confidence: medium
-  - bias: Liverpool's brand may cause overvaluation, especially if they have little to play for
-    direction: away_undervalued (if in a dead rubber for them)
-    confidence: medium (conditional on league standings)
-  - bias: Everton's set-piece dependency may inflate short-term attacking metrics
-    direction: over_total
+    evidence: "Everton_market_bias: public_underestimation_in_survival_games true; home_underdog_resilience medium_high"
+
+  - bias: "Everton's brand-name recognition (historically 'big club') may cause some public overvaluation in certain fixtures, counteracting the survival-game underestimation"
+    direction: home_undervalued
     confidence: low
+    evidence: "Everton_market_bias: brand discount causes overvaluation in some fixtures — contradicting signal with survival underestimation"
+
+  - bias: "Slot-era Liverpool produced fewer chaotic, high-scoring matches — potential structural under recalibration if market still prices totals based on Klopp-era expectations"
+    direction: under_total
+    confidence: low
+    evidence: "Liverpool_market_bias: under_over_recalibration_under_slot flagged, but only one season of Slot data"
 
 risk_flags:
-  - risk: Everton's set-piece goals are "lumpy" – could regress sharply in a single match, masking true attacking output
+  - risk: "Everton's set-piece goal dependency is 'lumpy' — a single match may produce 0-2 set-piece goals or none, creating high variance in outcomes relative to underlying quality"
     severity: medium
     source: home
-  - risk: Motivation drop-off if Everton's survival is secured before match
-    severity: high
+
+  - risk: "Only ~4 months of data under Moyes — motivational patterns observed under Dyche may not transfer cleanly"
+    severity: medium
     source: home
-  - risk: Liverpool's profile is a placeholder; tactical and motivational assessment is impossible with current data
-    severity: high
+
+  - risk: "New stadium (Bramley-Moore Dock) environment is uncharted — home advantage transfer from Goodison Park is an unknown quantity"
+    severity: medium
+    source: home
+
+  - risk: "Liverpool contract uncertainty (Salah, TAA, Van Dijk all flagged) could create distraction or variable motivation, though institutional professionalism may buffer this"
+    severity: low
     source: away
-  - risk: Unknown impact of Everton's new stadium on long-term home advantage factor
+
+  - risk: "Liverpool high defensive line vulnerable to Everton's direct, set-piece-focused approach — particularly corners and free kicks into the box against aging aerial defenders"
     severity: medium
+    source: away
+
+  - risk: "Everton motivation drops sharply when safe from relegation — if Everton are already mathematically safe by May 11, the survival-pressure motivation pattern evaporates"
+    severity: high
+    source: home
+
+  - risk: "Conflicting market bias signals for Everton: public_underestimation_in_survival_games (favors Everton value) vs brand discount overvaluation (disfavors Everton value) — net direction unclear without odds data"
+    severity: low
     source: home
 
 tactical_considerations:
-  - aspect: Everton's low-block, direct, set-piece-reliant style vs. Liverpool's presumed high-quality attack
-    implication: Likely a match where Everton cede territory and possession, relying on defensive solidity and set pieces. Success depends heavily on Liverpool's ability to break down a deep block.
-  - aspect: Derby intensity often leads to chaotic, transitional phases
-    implication: Could play into Everton's hands if it reduces Liverpool's controlled possession phases, but also risks exposing Everton's defensive organization.
+  - aspect: "Liverpool's high defensive line vs Everton's direct, set-piece-dependent attack"
+    implication: "Everton's primary attacking route (set pieces, direct play) targets a known Liverpool vulnerability. Liverpool's high line may create space for Everton's limited counter-attacking, but Everton lack the pace and quality to consistently exploit it in open play. The set-piece battle is the most tactically significant dimension."
+
+  - aspect: "Everton's deep block vs Liverpool's patient buildup under Slot"
+    implication: "Liverpool's Slot-era controlled possession approach may struggle to break down a deep, compact Everton block — but this is exactly the scenario where set-piece threats (Van Dijk, Alexander-Arnold) become more valuable for Liverpool. Expect extended periods of Liverpool possession with limited clear chances."
+
+  - aspect: "Jordan Pickford as equalizer"
+    implication: "Pickford's elite shot-stopping historically raises Everton's defensive ceiling above their xGA. In a match where Liverpool will dominate chances, Pickford's form on the day is a disproportionately important variable — a high-impact single-person factor."
+
+  - aspect: "Liverpool counter-pressing vs Everton's limited build-up"
+    implication: "Everton's direct style (limited build-up, long balls) partially neutralizes Liverpool's elite counter-pressing by bypassing the midfield. However, when Everton do attempt to build, turnovers in dangerous areas could be punished ruthlessly."
+
+  - aspect: "Slot's controlled approach reduces chaotic match states"
+    implication: "Under Klopp, derbies often became chaotic, high-variance affairs that favored the underdog. Slot's more controlled tactical approach may reduce Everton's ability to create chaotic conditions, though derby intensity may override tactical intent."
 
 open_questions_for_analyst:
-  - What is Liverpool's current league position and motivation? Is this a dead rubber for them?
-  - What is Everton's specific relegation scenario on matchday? Are they playing for survival or safe?
-  - Have there been significant squad changes or injuries for either team since the memory profiles were last updated?
-  - What is the actual tactical setup under Liverpool's current manager (data missing)?
+  - "What is Everton's exact relegation status on May 11 — are they mathematically safe, in danger, or on the bubble? This critically affects the survival-pressure motivation pattern."
+  - "Is this match at Bramley-Moore Dock (new stadium) or still at Goodison Park? The profile references both but the home advantage implications differ significantly."
+  - "What is the current contract status of Salah, Van Dijk, and Alexander-Arnold as of May 2026? Resolved contracts change motivation calculations."
+  - "How has Liverpool's title defense progressed in 2025-26? Are they still in contention or has the season been settled?"
+  - "What are the actual betting odds? Market bias hypotheses cannot be validated without current pricing data."
+  - "What is the injury status of key players — particularly Pickford for Everton and Alisson for Liverpool?"
+  - "Has Friedkin Group investment materially improved squad quality under Moyes, or is this still the same structural profile?"
 
 confidence_summary:
-  overall_context_quality: low
-  data_freshness: recent (Everton), stale (Liverpool placeholder)
+  overall_context_quality: medium
+  data_freshness: recent
   needs_human_validation: true

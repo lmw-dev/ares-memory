@@ -103,6 +103,32 @@ confidence_summary:
 """
 
 
+VALID_GATE_STATUSES = {"usable", "weak"}
+
+
+def check_memory_gate(profile: dict, team_key: str) -> tuple:
+    """Check if a team profile passes the memory gate.
+    
+    Returns (passes: bool, status: str, reason: str)
+    Placeholder profiles MUST NOT enter runtime injection.
+    """
+    gate = profile.get("memory_gate", {})
+    status = gate.get("status", "unknown")
+    reason = gate.get("reason", "No memory_gate field in profile")
+
+    if status in VALID_GATE_STATUSES:
+        return True, status, reason
+    elif status == "placeholder":
+        return False, status, f"BLOCKED: {reason}"
+    elif status == "stale":
+        return False, status, f"BLOCKED: {reason}"
+    elif status == "conflict":
+        return False, status, f"BLOCKED: {reason}"
+    else:
+        # Unknown status — treat as weak (allow with warning)
+        return True, status, f"WARNING: Unknown gate status '{status}'. {reason}"
+
+
 def load_team_profile(team_key: str, league: str = "EPL") -> dict:
     """Load a team's YAML profile."""
     profile_path = PROFILES_DIR / league / f"{team_key.title()}.memory.yaml"
@@ -268,6 +294,24 @@ def main():
 
     print(f"  [OK] Home profile: {home_key} (v{home_profile.get('memory_version', '?')})")
     print(f"  [OK] Away profile: {away_key} (v{away_profile.get('memory_version', '?')})")
+
+    # Memory gate checks
+    home_passes, home_gate_status, home_gate_reason = check_memory_gate(home_profile, home_key)
+    away_passes, away_gate_status, away_gate_reason = check_memory_gate(away_profile, away_key)
+
+    print(f"  [GATE] Home ({home_key}): {home_gate_status} — {home_gate_reason}")
+    print(f"  [GATE] Away ({away_key}): {away_gate_status} — {away_gate_reason}")
+
+    if not home_passes:
+        print(f"\n[BLOCKED] Home team '{home_key}' profile is '{home_gate_status}'. Cannot generate match context.")
+        print(f"  Reason: {home_gate_reason}")
+        print(f"  Fix: Regenerate the profile with real source documents before using in analysis.")
+        sys.exit(2)
+    if not away_passes:
+        print(f"\n[BLOCKED] Away team '{away_key}' profile is '{away_gate_status}'. Cannot generate match context.")
+        print(f"  Reason: {away_gate_reason}")
+        print(f"  Fix: Regenerate the profile with real source documents before using in analysis.")
+        sys.exit(2)
 
     # Load memory cards for richer context
     home_card = "" if args.no_memory_cards else load_team_memory_card(home_key, args.league)

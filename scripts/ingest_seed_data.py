@@ -305,6 +305,65 @@ Everton's 2024-25 season followed a familiar pattern: poor run of form → survi
     }
 
 
+def build_liverpool_seed():
+    """Build Liverpool seed documents by reading from raw files."""
+    raw_dir = PROJECT_ROOT / "data" / "raw"
+
+    def read_raw(subdir, filename):
+        path = raw_dir / subdir / filename
+        if path.exists():
+            return path.read_text(encoding="utf-8")
+        return ""
+
+    return {
+        "team": {
+            "team_key": "liverpool",
+            "name": "Liverpool",
+            "league": "EPL",
+            "country": "England",
+            "url": "https://www.liverpoolfc.com",
+        },
+        "documents": [
+            {
+                "doc_key": "liverpool_profile_2025",
+                "team_key": "liverpool",
+                "doc_type": "profile",
+                "title": "Liverpool FC — Club Profile & Recent History (2023-2025)",
+                "source": "manual_research",
+                "language": "en",
+                "quality_score": 0.7,
+                "content": read_raw("profile", "liverpool_profile_2025.md"),
+            },
+            {
+                "doc_key": "liverpool_motivation_2024_25",
+                "team_key": "liverpool",
+                "doc_type": "analysis",
+                "title": "Liverpool Motivation & Pressure Analysis 2024-25",
+                "source": "manual_research",
+                "language": "en",
+                "quality_score": 0.6,
+                "content": read_raw("analysis", "liverpool_motivation_2024_25.md"),
+            },
+            {
+                "doc_key": "liverpool_market_bias_notes",
+                "team_key": "liverpool",
+                "doc_type": "market_analysis",
+                "title": "Liverpool — Market Bias & Odds Behavior Notes",
+                "source": "manual_research",
+                "language": "en",
+                "quality_score": 0.5,
+                "content": read_raw("market_analysis", "liverpool_market_bias_notes.md"),
+            },
+        ],
+    }
+
+
+SEED_BUILDERS = {
+    "everton": build_everton_seed,
+    "liverpool": build_liverpool_seed,
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Import seed data into Ares Memory")
     parser.add_argument("--team", type=str, default="Everton", help="Team to seed")
@@ -321,8 +380,14 @@ def main():
     if args.from_file:
         seed = load_seed_file(Path(args.from_file))
     else:
-        # Use built-in Everton seed
-        seed = build_everton_seed()
+        team_key = args.team.lower()
+        builder = SEED_BUILDERS.get(team_key)
+        if not builder:
+            print(f"[ERROR] No built-in seed for team: {args.team}")
+            print(f"  Available: {', '.join(SEED_BUILDERS.keys())}")
+            conn.close()
+            sys.exit(1)
+        seed = builder()
 
     # Register team
     t = seed["team"]

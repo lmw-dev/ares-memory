@@ -2,31 +2,92 @@ team: Liverpool
 league: English Premier League
 memory_version: 2026-05-v1
 last_updated: 2026-05-11
+memory_gate:
+  status: usable
+  reason: "Synthesized from 3 real source documents (profile, motivation, market_bias)"
+  source_doc_count: 3
+  total_token_estimate: 3741
+  validated_at: "2026-05-12"
 identity:
-  pressure_resilience: high
+  pressure_resilience: very_high
   emotional_volatility: low
   attacking_ceiling: high
   defensive_organization: high
+  tactical_style: controlled_possession_with_pressing
+  key_tactical_traits:
+    - high_defensive_line_vulnerability
+    - set_piece_threat_moderate
+    - elite_counter_pressing
+    - patient_buildup_under_slot
+    - wide_overloads_persist
+  aging_core_risk: medium
+  squad_depth: high
 motivation:
   relegation_battle: low
-  meaningless_match: medium
-  derby_intensity: very_high
-  european_competition: high
+  meaningless_match: low
+  derby_intensity: high
+  european_competition: very_high
+  title_defense: high
+  post_title_complacency_risk: low
+  institutional_professionalism: very_high
+  contract_uncertainty_impact: medium
 market_bias:
   public_underestimation_in_survival_games: false
   home_underdog_resilience: low
   away_form_discount: false
   set_piece_dependency: low
+  global_favorite_premium: true
+  champions_premium_2025_26: true
+  slot_transition_discount_historical: true
+  anfield_correctly_priced: true
+  under_over_recalibration_under_slot: true
+  derby_overvaluation_risk: true
+  lower_table_home_overvaluation: true
+  top_six_balanced_pricing: true
 risk_flags:
-  - "May be overvalued in dead rubbers after securing league position"
-  - "European fixture congestion can impact league performance"
-  - "Derby motivation is always high regardless of form"
+  - high_line_vulnerable_to_pace
+  - aging_core_van_dijk_salah_32plus
+  - contract_uncertainty_key_players
+  - one_season_slot_sample_size
+  - post_title_complacency_low_but_nonzero
+  - anfield_expansion_atmosphere_uncertainty
+  - champions_premium_may_inflate_odds
+key_personnel:
+  status_known_upto: 2024-25
+  mohamed_salah:
+    role: elite_goal_threat
+    contract_uncertainty: true
+    remained_professional: true
+    age_risk: medium
+  virgil_van_dijk:
+    role: defensive_leader
+    age_risk: high
+    still_elite: true
+  trent_alexander_arnold:
+    role: creative_fullback
+    defensive_vulnerability: true
+    contract_uncertainty: true
+  ryan_gravenberch:
+    role: breakout_midfielder_2024_25
+    trajectory: rising
+  alexis_mac_allister:
+    role: key_midfielder
+    system_fit: excellent
+  alisson_becker:
+    role: world_class_goalkeeper
+    injury_concerns: true
 confidence:
-  overall: low
-  factual_accuracy: low
-  inference_strength: low
-  evidence_depth: low
+  overall: medium
+  factual_accuracy: high
+  inference_strength: medium
+  evidence_depth: medium
   needs_review: true
+  review_reason: 2025-26 season data not yet incorporated; contract resolutions unknown; only one season of Slot data available
 open_questions:
-  - "Placeholder profile — needs full synthesis from source documents"
-  - "No source documents imported for Liverpool yet"
+  - How did Liverpool defend their title in 2025-26?
+  - Were Salah, Van Dijk, and Alexander-Arnold contracts resolved?
+  - Did the aging core maintain performance levels?
+  - Has Slot's tactical consistency been sustained beyond one season?
+  - Did the champions premium materialize in market pricing?
+  - Did Anfield Road End expansion change home advantage measurably?
+  - How did high-line vulnerability evolve with aging personnel?

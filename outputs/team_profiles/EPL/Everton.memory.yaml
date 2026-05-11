@@ -2,6 +2,12 @@ team: Everton
 league: English Premier League
 memory_version: 2026-05-v1
 last_updated: 2026-05-11
+memory_gate:
+  status: usable
+  reason: Synthesized from 3 real source documents (profile, motivation, market_bias)
+  source_doc_count: 3
+  total_token_estimate: 1960
+  validated_at: '2026-05-11'
 identity:
   pressure_resilience: high
   emotional_volatility: medium
@@ -18,13 +24,14 @@ market_bias:
   away_form_discount: true
   set_piece_dependency: high
 risk_flags:
-  - "Survival pressure pattern may not transfer to new stadium at Bramley-Moore Dock"
-  - "Only ~4 months of data under Moyes; low-confidence on motivational effects"
-  - "Set-piece goal dependency is high and potentially lumpy — false signal risk"
-  - "Friedkin Group ownership era too short to assess trajectory"
-  - "Motivation drops sharply when safe from relegation — fade in dead rubbers"
-  - "Away form is structurally poor and unlikely to improve without significant squad changes"
-  - "Brand discount may cause overvaluation in some fixtures by public market"
+- Survival pressure pattern may not transfer to new stadium at Bramley-Moore Dock
+- Only ~4 months of data under Moyes; low-confidence on motivational effects
+- Set-piece goal dependency is high and potentially lumpy — false signal risk
+- Friedkin Group ownership era too short to assess trajectory
+- Motivation drops sharply when safe from relegation — fade in dead rubbers
+- Away form is structurally poor and unlikely to improve without significant squad
+  changes
+- Brand discount may cause overvaluation in some fixtures by public market
 confidence:
   overall: medium
   factual_accuracy: high
@@ -32,9 +39,9 @@ confidence:
   evidence_depth: medium
   needs_review: true
 open_questions:
-  - "How will home advantage transfer to Bramley-Moore Dock (new stadium)?"
-  - "Will Friedkin Group investment materially change squad quality and market pricing?"
-  - "Does survival pressure motivation pattern persist under Moyes or was it Dyche-specific?"
-  - "Is 30-40% set-piece goal share sustainable or subject to regression?"
-  - "How does full pre-season + summer window under Moyes/ownership change the profile?"
-  - "Need actual odds data to validate market bias hypotheses"
+- How will home advantage transfer to Bramley-Moore Dock (new stadium)?
+- Will Friedkin Group investment materially change squad quality and market pricing?
+- Does survival pressure motivation pattern persist under Moyes or was it Dyche-specific?
+- Is 30-40% set-piece goal share sustainable or subject to regression?
+- How does full pre-season + summer window under Moyes/ownership change the profile?
+- Need actual odds data to validate market bias hypotheses

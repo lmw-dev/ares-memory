@@ -70,6 +70,11 @@ team: <team_name>
 league: <league>
 memory_version: <YYYY-MM-vN>
 last_updated: <YYYY-MM-DD>
+memory_gate:
+  status: <usable|weak|placeholder|stale|conflict>
+  reason: <why this status was assigned>
+  source_doc_count: <number>
+  total_token_estimate: <number>
 identity:
   pressure_resilience: <low|medium|high|very_high>
   emotional_volatility: <low|medium|medium_high|high>

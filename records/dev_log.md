@@ -68,3 +68,67 @@
 - [ ] Add match results data to `matches` table
 - [ ] Implement `validate_memory.py`
 - [ ] Test with real prematch context for upcoming fixtures
+
+---
+
+## 2026-05-12 — Phase 2: Memory Quality Validation (Session 2)
+
+**Objective:** Validate that memory context improves Ares pre-match analysis quality
+
+**Duration:** ~30 minutes
+
+### Steps Completed
+
+| # | Step | Status | Notes |
+|---|------|--------|-------|
+| 1 | MVP acceptance record | ✅ | `records/mvp_acceptance_2026-05-12.md` |
+| 2 | Liverpool source documents (3 docs) | ✅ | profile, motivation, market_bias — 3741 est. tokens total |
+| 3 | Liverpool memory card + YAML | ✅ | `memory_cards/EPL/Liverpool.md` (262 lines) + `Liverpool.memory.yaml` (86 lines) |
+| 4 | Memory Gate status field | ✅ | usable/weak/placeholder/stale/conflict — enforced in `build_match_context.py` |
+| 5 | Memory Gate validation script | ✅ | `scripts/validate_memory_gate.py` |
+| 6 | Everton-vs-Liverpool match context (real) | ✅ | 143 lines, both profiles `usable`, cross-team insights |
+| 7 | Baseline vs Memory comparison experiment | ✅ | 3 matches, 6 analyses, `data/cache/comparison_results.md` |
+| 8 | Validation report | ✅ | `records/memory_validation_everton_v0.md` |
+
+### Key Findings
+
+1. **Memory adds structural specificity** — PPDA, set-piece %, formation data not available from generic knowledge
+2. **Confidence calibration** — memory analysis distinguishes known/inferred/unknown; baseline doesn't
+3. **Cross-team insights emerge** — Everton set-piece threat vs Liverpool high-line vulnerability is an emergent insight
+4. **Non-obvious risks surfaced** — motivation cliff, early-season timing caveat, manager transferability
+5. **Baseline is a useful floor** — memory builds on generic analysis, doesn't replace it
+
+### DB State (Updated)
+
+| Table | Rows | Notes |
+|-------|------|-------|
+| `teams` | 2 | Everton, Liverpool |
+| `source_documents` | 6 | 3 per team |
+| `synthesis_runs` | 3 | Everton (completed), Everton (failed), Liverpool (completed) |
+
+### New Files
+
+- `scripts/ingest_seed_data.py` — updated with Liverpool support
+- `scripts/validate_memory_gate.py` — standalone gate validation
+- `scripts/compare_memory_vs_baseline.py` — comparison experiment runner
+- `records/mvp_acceptance_2026-05-12.md`
+- `records/memory_validation_everton_v0.md`
+- `memory_cards/EPL/Liverpool.md`
+- `outputs/team_profiles/EPL/Liverpool.memory.yaml`
+- `outputs/match_contexts/EPL/20260511-Everton-vs-Liverpool.yaml` (regenerated with real profiles)
+- `data/cache/comparison_results.md`
+
+### Architecture Decisions
+
+1. **Memory Gate as enforcement** — `build_match_context.py` now blocks placeholder profiles with exit code 2
+2. **Gate status in YAML** — `memory_gate` field added to profile schema with status/reason/tokens/validated_at
+3. **Seed data from raw files** — Liverpool seeds read from `data/raw/` files instead of inline Python strings
+4. **Comparison as cache** — Experiment results saved to `data/cache/` (gitignored), not `records/`
+
+### Next Steps
+
+- [ ] lmw manual review of comparison pairs
+- [ ] Expand team coverage (Arsenal, Wolves)
+- [ ] Add odds data to validate market bias hypotheses
+- [ ] Add match results to `matches` table
+- [ ] Consider automated memory staleness detection

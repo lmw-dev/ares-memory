@@ -1,0 +1,32 @@
+team: Liverpool
+league: English Premier League
+memory_version: 2026-05-v1
+last_updated: 2026-05-11
+identity:
+  pressure_resilience: high
+  emotional_volatility: low
+  attacking_ceiling: high
+  defensive_organization: high
+motivation:
+  relegation_battle: low
+  meaningless_match: medium
+  derby_intensity: very_high
+  european_competition: high
+market_bias:
+  public_underestimation_in_survival_games: false
+  home_underdog_resilience: low
+  away_form_discount: false
+  set_piece_dependency: low
+risk_flags:
+  - "May be overvalued in dead rubbers after securing league position"
+  - "European fixture congestion can impact league performance"
+  - "Derby motivation is always high regardless of form"
+confidence:
+  overall: low
+  factual_accuracy: low
+  inference_strength: low
+  evidence_depth: low
+  needs_review: true
+open_questions:
+  - "Placeholder profile — needs full synthesis from source documents"
+  - "No source documents imported for Liverpool yet"

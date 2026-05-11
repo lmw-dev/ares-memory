@@ -1,0 +1,40 @@
+team: Everton
+league: English Premier League
+memory_version: 2026-05-v1
+last_updated: 2026-05-11
+identity:
+  pressure_resilience: high
+  emotional_volatility: medium
+  attacking_ceiling: low
+  defensive_organization: medium
+motivation:
+  relegation_battle: very_high
+  meaningless_match: low
+  derby_intensity: very_high
+  european_competition: low
+market_bias:
+  public_underestimation_in_survival_games: true
+  home_underdog_resilience: medium_high
+  away_form_discount: true
+  set_piece_dependency: high
+risk_flags:
+  - "Survival pressure pattern may not transfer to new stadium at Bramley-Moore Dock"
+  - "Only ~4 months of data under Moyes; low-confidence on motivational effects"
+  - "Set-piece goal dependency is high and potentially lumpy — false signal risk"
+  - "Friedkin Group ownership era too short to assess trajectory"
+  - "Motivation drops sharply when safe from relegation — fade in dead rubbers"
+  - "Away form is structurally poor and unlikely to improve without significant squad changes"
+  - "Brand discount may cause overvaluation in some fixtures by public market"
+confidence:
+  overall: medium
+  factual_accuracy: high
+  inference_strength: medium
+  evidence_depth: medium
+  needs_review: true
+open_questions:
+  - "How will home advantage transfer to Bramley-Moore Dock (new stadium)?"
+  - "Will Friedkin Group investment materially change squad quality and market pricing?"
+  - "Does survival pressure motivation pattern persist under Moyes or was it Dyche-specific?"
+  - "Is 30-40% set-piece goal share sustainable or subject to regression?"
+  - "How does full pre-season + summer window under Moyes/ownership change the profile?"
+  - "Need actual odds data to validate market bias hypotheses"

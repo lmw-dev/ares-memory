@@ -1,0 +1,24 @@
+# Ares Memory Configuration
+
+project:
+  name: ares-memory
+  version: 0.1.0
+  root: /Users/liumingwei/Agents/ares-memory
+
+database:
+  path: /Users/liumingwei/Agents/ares-memory/data/db/ares_memory.sqlite
+
+paths:
+  raw_data: /Users/liumingwei/Agents/ares-memory/data/raw
+  processed: /Users/liumingwei/Agents/ares-memory/data/processed
+  memory_cards: /Users/liumingwei/Agents/ares-memory/memory_cards
+  team_profiles: /Users/liumingwei/Agents/ares-memory/outputs/team_profiles
+  match_contexts: /Users/liumingwei/Agents/ares-memory/outputs/match_contexts
+  records: /Users/liumingwei/Agents/ares-memory/records
+  logs: /Users/liumingwei/Agents/ares-memory/logs
+
+# MVP: Everton only
+pilot:
+  league: EPL
+  teams:
+    - Everton

@@ -1,0 +1,88 @@
+match:
+  home_team: Everton
+  away_team: Liverpool
+  generated_at: 2026-05-11T10:00:00Z
+  memory_versions:
+    home: 2026-05-v1
+    away: 2026-05-v1 (placeholder)
+
+key_long_term_factors:
+  - factor: Everton's structural attacking limitation (low ceiling, high set-piece dependency)
+    source: home
+    confidence: high
+    evidence: Consistent 30-40% set-piece goal share over multiple seasons; xG underperformance in open play.
+  - factor: Everton's strong defensive organization and goalkeeping (Pickford)
+    source: home
+    confidence: medium-high
+    evidence: xGA lower than goals conceded over 2+ seasons; pragmatic low-block system.
+  - factor: Everton's intense derby motivation pattern
+    source: home
+    confidence: high
+    evidence: Documented overperformance in Merseyside derbies regardless of league position.
+  - factor: Everton's high emotional volatility tied to survival pressure
+    source: home
+    confidence: medium
+    evidence: Improved results in final weeks under existential threat in 2023-24 and 2024-25.
+  - factor: Liverpool's profile suggests high attacking ceiling and low emotional volatility
+    source: away
+    confidence: low
+    evidence: Only from placeholder YAML profile; no source documents available.
+  - factor: Liverpool's very high derby motivation
+    source: away
+    confidence: low
+    evidence: Only from placeholder YAML profile; no source documents available.
+
+motivation_asymmetry:
+  description: Everton are likely in a severe relegation battle (very_high motivation) playing a home derby, while Liverpool's motivation is higher for European competition and may be less affected by league position. This creates a classic "desperate team vs. settled team" dynamic.
+  home_advantage_factors:
+    - Bramley-Moore Dock new stadium atmosphere (unknown effect, but home crowd)
+    - Derbies historically produce Everton overperformance
+    - Existential relegation pressure (if still applicable on matchday)
+  away_advantage_factors:
+    - High systemic quality and pressure resilience (from profile, low confidence)
+    - Lower emotional volatility could be an advantage in a tense derby
+  neutral_factors:
+    - Both teams have very high derby-specific motivation
+    - Liverpool's European commitments could be a distraction OR a momentum source
+
+market_bias_watch:
+  - bias: Public may undervalue Everton's home resilience and derby surge in survival contexts
+    direction: home_undervalued
+    confidence: medium
+  - bias: Liverpool's brand may cause overvaluation, especially if they have little to play for
+    direction: away_undervalued (if in a dead rubber for them)
+    confidence: medium (conditional on league standings)
+  - bias: Everton's set-piece dependency may inflate short-term attacking metrics
+    direction: over_total
+    confidence: low
+
+risk_flags:
+  - risk: Everton's set-piece goals are "lumpy" – could regress sharply in a single match, masking true attacking output
+    severity: medium
+    source: home
+  - risk: Motivation drop-off if Everton's survival is secured before match
+    severity: high
+    source: home
+  - risk: Liverpool's profile is a placeholder; tactical and motivational assessment is impossible with current data
+    severity: high
+    source: away
+  - risk: Unknown impact of Everton's new stadium on long-term home advantage factor
+    severity: medium
+    source: home
+
+tactical_considerations:
+  - aspect: Everton's low-block, direct, set-piece-reliant style vs. Liverpool's presumed high-quality attack
+    implication: Likely a match where Everton cede territory and possession, relying on defensive solidity and set pieces. Success depends heavily on Liverpool's ability to break down a deep block.
+  - aspect: Derby intensity often leads to chaotic, transitional phases
+    implication: Could play into Everton's hands if it reduces Liverpool's controlled possession phases, but also risks exposing Everton's defensive organization.
+
+open_questions_for_analyst:
+  - What is Liverpool's current league position and motivation? Is this a dead rubber for them?
+  - What is Everton's specific relegation scenario on matchday? Are they playing for survival or safe?
+  - Have there been significant squad changes or injuries for either team since the memory profiles were last updated?
+  - What is the actual tactical setup under Liverpool's current manager (data missing)?
+
+confidence_summary:
+  overall_context_quality: low
+  data_freshness: recent (Everton), stale (Liverpool placeholder)
+  needs_human_validation: true

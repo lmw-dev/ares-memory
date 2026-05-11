@@ -1,0 +1,12 @@
+python-dotenv
+pydantic
+pyyaml
+requests
+httpx
+beautifulsoup4
+lxml
+pandas
+sqlite-utils
+rich
+tenacity
+openai
